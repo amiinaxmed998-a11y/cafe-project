@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Station | Premium Burgers</title>
+ 
+    <style>
+        :root {
+            --primary: #ff6600;
+            --secondary: #ff8533;
+            --dark-bg: #1a1a1a;
+            --card-bg: #262626;
+            --text-light: #f4f4f4;
+            --text-gray: #a0a0a0;
+            --success: #44741b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        
+        h1, h2, h3, .logo {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+       
+        header {
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        nav a {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-left: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+       
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1586190848861-99c8a3bd79a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ccc;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .hero button {
+            padding: 15px 40px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 102, 0, 0.4);
+        }
+
+        
+        .menu {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .menu h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .menu h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background: var(--text-light);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .food-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--primary);
+        }
+
+        .food-card h3 {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .food-card p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .food-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        
+        footer {
+            background-color: #111;
+            color: var(--text-gray);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+       
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav {
+                margin-top: 20px;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+         p{
+            font-family:Geneva;
+            color: brown;
+           
+        }
+        h4{
+            font-family:Geneva;
+        }
+        h1{
+            font-family:Geneva;
+            color:auto;
+        }
+        h2{
+         padding: 0.2rem;
+         background-color: auto;
+        }
+        span{
+            color:brown;
+            font-size: 50px;
+        }
+        span1{
+            color: white;
+            font-size: 50px;
+        }
+        .container1 h2 {
+            font-family: Geneva,;
+            color: white;
+        }
+
+        .container1{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 30px;
+            background-color:auto;
+        
+        animation: slideIn 2.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+    from {
+      transform: translateX(-100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+      text-align:end;
+    }
+}
+        .container3{
+            font-size: 10px;
+        }
+        .container2 h1{
+            color: #111;
+        }
+        .container2 button{
+            background-color:brown;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 30px;
+    border: none;
+        }
+        .container2{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 30px;
+            background-color: white;
+             opacity: 9;
+        
+
+    animation: slideIn 3.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+    from {
+      transform: translateX(-100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+        
+  }
+  .container4{
+     display: flex;
+            align-items:start;
+            gap: 20px;
+            font-size: 30px;
+            opacity: 9;
+
+    animation: slideIn 2.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+    from {
+      transform: translateX(-100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+      text-align:end;
+    }
+  }
+  
+  .box{
+    background-color:white; 
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 30px;
+  }
+  .box h4 {
+    color: #7a4b2f;
+  }
+  .box span1 {
+    color: black;
+  }  
+  .my-btn{
+    background-color: #7a4b2f;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 30px;
+    border: none;
+  }
+  .button1{
+    background-color:brown;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 30px;
+    border: none;
+  }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AL HAYAT <span>cafe</span> 🍔</div>
+        <nav>
+            <a href="bur.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Taste the <br><span>Real Flavor</span></h1>
+            <p>Fresh ingredients, flame-grilled perfection, strictly premium.</p>
+            <button>Order Now</button>
+        </section>
+
+        <img src="coffe logo.png"
+    height="1000">
+
+    
+    <a href="amiin"></a>
+    <BR><BR><BR><BR><BR>
+
+    <div class="container1">
+    <img src="amiin.jpg"
+    height="500"><h2> vusion between classic vibe and clean look.</h2></div>
+    <br><br><br><br><br><br><br><br><br><br><br><br>
+
+    <div class="container2">
+        <img src="bagandbean.png"
+        height="700">
+        <h1>Grab a Bag of our Best Brew!</h1><br>
+        <button><button1 class="button"> order now</button1><br> 
+    </div>
+
+    <br><br><br><br><br><br><br><br><br>
+
+    <div class="container3">
+    <img src="coffee image 1.avif" height="400">
+    <img src="coffee image 2.jpg" height="400">
+    <h2><span>clients</span>cafe with classic fype and great customer satisfaction   <span>employees</span> well trained workers with years of exprierince </p>
+    </div>
+    <br><br><br><br><br><br><br><br>
+
+    <div class="container4">
+        <img src="muffinandcoffee.png"
+        height= "600">
+        <p>Baked Goods, Pastries, & Sandwiches</p><br><h2>Better Together: The Tavern × Hunny Bunny’s Bakery</h2><br>
+            <button class="my-btn">$4 | order now</button><br>
+    </div>
+
+    <br><br><br><br><br><br>
+    <br><br>
+
+    <div class="box">
+        <img src="coffeecup-1.png"
+        height="500">
+        <h4>one cup of <span1>coffee</span1> will make your day</h4><br>
+        <button1 class="button1">$1 | order now</button1>
+    </div>
+        <section class="menu">
+
+            <h2>Our Popular Burgers</h2>
+            
+            <div class="food-container">
+
+                <div class="food-card">
+
+                    <span class="food-icon">🍔</span>
+                    <h3>Classic Smash</h3>
+                    <p>Smashed beef patty, american cheese, pickles, house sauce.</p>
+                    <span class="price">$8.50</span>
+
+                </div>
+
+                <div class="food-card">
+
+                    <span class="food-icon">🍗</span>
+                    <h3>Spicy Chicken</h3>
+                    <p>Crispy buttermilk chicken, spicy slaw, chipotle mayo.</p>
+                    <span class="price">$9.00</span>
+
+                </div>
+                
+                <div class="food-card">
+
+                    <span class="food-icon">🥗</span>
+                    <h3>The Beyond</h3>
+                    <p>Plant-based patty, vegan cheese, avocado, fresh greens.</p>
+                    <span class="price">$10.50</span>
+
+                </div>
+
+                <div class="food-card">
+
+                    <span class="food-icon">🥓</span>
+                    <h3>Bacon Royale</h3>
+                    <p>Double beef, smoked bacon, caramelized onions, BBQ sauce.</p>
+                    <span class="price">$11.00</span>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>&copy; 2025 Burger STATION.</p>
+    </footer>
+
+
+</body>
+</html>
